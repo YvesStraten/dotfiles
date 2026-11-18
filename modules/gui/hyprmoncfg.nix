@@ -1,23 +1,23 @@
 { self, lib, ... }:
 {
-  flake.nixosModules.shikane =
+  flake.nixosModules.hyprmoncfg =
     { pkgs, config, ... }:
     {
 
       environment.systemPackages = with pkgs; [
-        shikane
+        hyprmoncfg
       ];
 
-      systemd.user.services."shikane" = {
+      systemd.user.services."hyprmoncfgd" = {
         unitConfig = {
-          Description = "Shikane daemon";
+          Description = "Hyprmoncfg daemon";
           After = [ "graphical-session.target" ];
           PartOf = [ "graphical-session.target" ];
         };
 
         serviceConfig = {
           Type = "simple";
-          ExecStart = "${lib.getExe' pkgs.shikane "shikane"}";
+          ExecStart = "${lib.getExe' pkgs.hyprmoncfg "hyprmoncfgd"}";
           Restart = "always";
           RestartSec = 5;
           KillMode = "process";
