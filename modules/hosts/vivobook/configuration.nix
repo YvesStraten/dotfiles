@@ -13,7 +13,7 @@
         ../../../overlays/default.nix
         self.nixosModules.vivobookHardware
         self.nixosModules.design
-        self.nixosModules.kde
+        self.nixosModules.hyprland
         self.nixosModules.fonts
         self.nixosModules.hardware_laptop
         self.nixosModules.virtualisation
@@ -93,13 +93,27 @@
         };
       };
 
+      specialisation.on-the-go.configuration = {
+        system.nixos.tags = [ "on-the-go" ];
+        hardware.nvidia = {
+          powerManagement.enable = true;
+          powerManagement.finegrained = true;
+          dynamicBoost.enable = true;
+
+          prime = {
+            offload = {
+              enable = lib.mkForce true;
+              enableOffloadCmd = lib.mkForce true;
+            };
+            sync.enable = lib.mkForce false;
+          };
+        };
+      };
+
       hardware = {
         xpadneo.enable = true;
         nvidia.prime = {
-          offload = {
-            enable = true;
-            enableOffloadCmd = true;
-          };
+          sync.enable = true;
 
           intelBusId = "PCI:0:2:0";
           nvidiaBusId = "PCI:1:0:0";
@@ -180,6 +194,10 @@
         pkgs.mangojuice
         pkgs.r2modman
         pkgs.prismlauncher
+
+        pkgs.godot-mono
+        pkgs.roslyn-ls
+        pkgs.dotnetCorePackages.dotnet_9.sdk
       ];
 
       # This value determines the NixOS release from which the default
