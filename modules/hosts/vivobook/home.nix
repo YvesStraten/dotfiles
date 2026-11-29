@@ -21,7 +21,6 @@
           spotify
           slack
           peaclock
-          discord
 
           filezilla
           btop
