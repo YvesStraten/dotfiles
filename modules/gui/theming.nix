@@ -9,12 +9,12 @@
     environment.systemPackages = with pkgs; [
       qt6Packages.qt6ct
       qt6Packages.qtstyleplugin-kvantum
+      libsForQt5.qtstyleplugin-kvantum
       rose-pine-kvantum
     ];
 
     qt = {
       enable = true;
-      style = "kvantum";
       platformTheme = "qt5ct";
     };
   };
