@@ -3,7 +3,7 @@
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
     jovian = {
-      url = "github:YvesStraten/Jovian-NixOS?ref=decky-plugins";
+      url = "github:Jovian-Experiments/Jovian-NixOS";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -72,6 +72,11 @@
     import-tree.url = "github:vic/import-tree";
 
     vicinae.url = "github:vicinaehq/vicinae";
+
+    hjem = {
+      url = "github:feel-co/hjem";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # Add cachix to rebuilds faster
@@ -165,6 +170,8 @@
             pico = pkgs.mkShell {
               buildInputs = with pkgs; [
                 gcc-arm-embedded
+                glibc
+                llvmPackages_21.clang-unwrapped
                 pico-sdk
                 picotool
 

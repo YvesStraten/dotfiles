@@ -2,7 +2,6 @@
 {
   flake.nixosModules.core = _: {
     boot = lib.mkDefault {
-      initrd.systemd.enable = true;
       kernel.sysctl = {
         "vm.max_map_count" = 1048576;
       };
