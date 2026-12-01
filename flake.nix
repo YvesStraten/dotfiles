@@ -44,13 +44,6 @@
       flake = false;
     };
 
-    nvf = {
-      url = "github:NotAShelf/nvf";
-      inputs = {
-        flake-compat.follows = "";
-      };
-    };
-
     gitignore = {
       url = "github:hercules-ci/gitignore.nix";
       # Use the same nixpkgs
@@ -100,7 +93,6 @@
   outputs =
     {
       nixpkgs,
-      nvf,
       flake-parts,
       pre-commit-hooks,
       self,
@@ -127,12 +119,6 @@
             inherit system;
             overlays = [ (import ./overlays/vim.nix { inherit inputs; }) ];
           };
-
-          nvim =
-            (nvf.lib.neovimConfiguration {
-              inherit pkgs;
-              modules = [ ./packages/neovim ];
-            }).neovim;
         in
         {
           checks = {
@@ -142,11 +128,6 @@
                 nixfmt-rfc-style.enable = true;
               };
             };
-          };
-
-          packages = {
-            default = nvim;
-            inherit nvim;
           };
 
           devShells = {
