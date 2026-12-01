@@ -19,7 +19,6 @@
       environment.systemPackages =
         with pkgs;
         [
-          nwg-displays
           kdePackages.dolphin
           grim
           slurp

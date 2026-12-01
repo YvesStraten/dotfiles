@@ -22,7 +22,6 @@
         logisim
         inkscape
         gnome-clocks
-        spotify
         qalculate-qt
         kdePackages.elisa
         kdePackages.okular
