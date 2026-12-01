@@ -87,7 +87,6 @@
         loader = {
           timeout = 4;
           grub = {
-            theme = pkgs.yvess.sekiro;
             useOSProber = true;
           };
         };
