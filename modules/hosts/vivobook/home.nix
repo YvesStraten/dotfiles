@@ -15,7 +15,6 @@
         tmux.enable = true;
         languages.enable = true;
         office.enable = true;
-        pass.wayland = true;
 
         general.extraPackages = with pkgs; [
           peaclock
