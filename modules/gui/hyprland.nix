@@ -24,10 +24,10 @@
           grim
           slurp
           satty
+          vicinae
         ]
         ++ [
           inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-          inputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
 
       xdg.portal.xdgOpenUsePortal = true;

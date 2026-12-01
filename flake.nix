@@ -71,8 +71,6 @@
 
     import-tree.url = "github:vic/import-tree";
 
-    vicinae.url = "github:vicinaehq/vicinae";
-
     hjem = {
       url = "github:feel-co/hjem";
       inputs.nixpkgs.follows = "nixpkgs";
