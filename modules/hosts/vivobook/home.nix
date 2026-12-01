@@ -18,13 +18,10 @@
         pass.wayland = true;
 
         general.extraPackages = with pkgs; [
-          spotify
-          slack
           peaclock
 
           filezilla
           btop
-          teams-for-linux
 
           ani-cli-rofi
 
