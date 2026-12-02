@@ -14,6 +14,7 @@
       imports = [
         self.nixosModules.hyprmoncfg
         self.nixosModules.kvantum
+        self.nixosModules.vicinae
       ];
 
       environment.systemPackages =
@@ -23,7 +24,6 @@
           grim
           slurp
           satty
-          vicinae
         ]
         ++ [
           inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
