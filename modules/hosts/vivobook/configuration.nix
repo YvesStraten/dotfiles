@@ -193,10 +193,6 @@
         pkgs.mangojuice
         pkgs.r2modman
         pkgs.prismlauncher
-
-        pkgs.godot-mono
-        pkgs.roslyn-ls
-        pkgs.dotnetCorePackages.dotnet_9.sdk
       ];
 
       # This value determines the NixOS release from which the default
