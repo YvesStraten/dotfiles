@@ -1,17 +1,26 @@
 {
-  flake.nixosModules.vicinae = { lib, pkgs, ... }: {
+  flake.nixosModules.vicinae =
+    {
+      lib,
+      pkgs,
+      config,
+      ...
+    }:
+    let
+      uwsmCfg = config.programs.uwsm;
 
-    environment.systemPackages = with pkgs; [
-      vicinae
-    ];
+      inherit (lib) mkIf;
+    in
+    {
 
-    systemd.packages = with pkgs; [
-      vicinae
-    ];
+      environment.systemPackages = with pkgs; [
+        vicinae
+      ];
 
-    systemd.user.services.vicinae = {
-      enable = true;
-      wantedBy = [ "graphical-session.target" ];
+      systemd.packages = with pkgs; [
+        vicinae
+      ];
+
+      systemd.user.targets.graphical-session.wants = [ "vicinae.service" ];
     };
-  };
 }

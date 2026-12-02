@@ -12,9 +12,6 @@
         hyprmoncfg
       ];
 
-      systemd.user.services.hyprmoncfgd = {
-        enable = true;
-        wantedBy = [ "graphical-session.target" ];
-      };
+      systemd.user.targets.default.wants = [ "hyprmoncfgd.service" ];
     };
 }
