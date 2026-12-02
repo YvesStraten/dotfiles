@@ -8,21 +8,12 @@
         hyprmoncfg
       ];
 
-      systemd.user.services."hyprmoncfgd" = {
-        unitConfig = {
-          Description = "Hyprmoncfg daemon";
-          After = [ "graphical-session.target" ];
-          PartOf = [ "graphical-session.target" ];
-        };
+      systemd.packages = with pkgs; [
+        hyprmoncfg
+      ];
 
-        serviceConfig = {
-          Type = "simple";
-          ExecStart = "${lib.getExe' pkgs.hyprmoncfg "hyprmoncfgd"}";
-          Restart = "always";
-          RestartSec = 5;
-          KillMode = "process";
-        };
-
+      systemd.user.services.hyprmoncfgd = {
+        enable = true;
         wantedBy = [ "graphical-session.target" ];
       };
     };
