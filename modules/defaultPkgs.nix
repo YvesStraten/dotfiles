@@ -5,6 +5,7 @@
       nix-prefetch-scripts
       rsync
       btop
+      wl-clipboard
     ];
   };
 }
