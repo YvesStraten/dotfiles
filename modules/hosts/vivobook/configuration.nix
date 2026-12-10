@@ -1,13 +1,11 @@
 {
   self,
   lib,
-
-  config,
   ...
 }:
 {
   flake.nixosModules.vivobook =
-    { pkgs, ... }:
+    { pkgs, config, ... }:
     {
       imports = [
         ../../../overlays/default.nix
@@ -60,6 +58,14 @@
           enable = true;
           nssmdns4 = true;
           publish.enable = true;
+        };
+      };
+
+      fileSystems = {
+        "/home/${config.custom.constants.user}/Projects" = {
+          device = "zroot/home/projects";
+          fsType = "zfs";
+          neededForBoot = false;
         };
       };
 
