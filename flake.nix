@@ -3,7 +3,7 @@
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
     jovian = {
-      url = "github:YvesStraten/Jovian-NixOS?ref=decky-plugins";
+      url = "github:Jovian-Experiments/Jovian-NixOS";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -44,15 +44,6 @@
       flake = false;
     };
 
-    nvf = {
-      url = "github:NotAShelf/nvf";
-      inputs = {
-        flake-compat.follows = "";
-        flake-parts.follows = "flake-parts";
-        systems.follows = "systems";
-      };
-    };
-
     gitignore = {
       url = "github:hercules-ci/gitignore.nix";
       # Use the same nixpkgs
@@ -63,43 +54,25 @@
       url = "github:cachix/git-hooks.nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        gitignore.follows = "gitignore";
         flake-compat.follows = "";
       };
     };
 
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     import-tree.url = "github:vic/import-tree";
 
-    vicinae.url = "github:vicinaehq/vicinae";
-  };
-
-  # Add cachix to rebuilds faster
-  nixConfig = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-    extra-trusted-public-keys = [
-      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
-    ];
-    extra-substituters = [
-      "https://nix-community.cachix.org"
-      "https://cache.nixos-cuda.org"
-      "https://vicinae.cachix.org"
-    ];
+    hjem = {
+      url = "github:feel-co/hjem";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
     {
       nixpkgs,
-      nvf,
       flake-parts,
       pre-commit-hooks,
       self,
@@ -126,12 +99,6 @@
             inherit system;
             overlays = [ (import ./overlays/vim.nix { inherit inputs; }) ];
           };
-
-          nvim =
-            (nvf.lib.neovimConfiguration {
-              inherit pkgs;
-              modules = [ ./packages/neovim ];
-            }).neovim;
         in
         {
           checks = {
@@ -143,11 +110,6 @@
             };
           };
 
-          packages = {
-            default = nvim;
-            inherit nvim;
-          };
-
           devShells = {
             default =
               let
@@ -156,13 +118,32 @@
               pkgs.mkShell {
                 shellHook = checks.shellHook + ''
                   export JAVA_HOME="${pkgs.openjdk25.home}"
-
                 '';
                 buildInputs = checks.enabledPackages ++ [
+                  pkgs.nil
                   pkgs.openjdk25
                   pkgs.gradle-packages.gradle_9
                 ];
               };
+
+            pico = pkgs.mkShell {
+              buildInputs = with pkgs; [
+                gcc-arm-embedded
+                glibc
+                llvmPackages_21.clang-unwrapped
+                pico-sdk
+                picotool
+
+                cmake
+                python3 # build requirements for pico-sdk
+                udisks # Interact with bootloader filesystem
+                tio # terminal program to interface with serial
+              ];
+
+              shellHook = ''
+                export PICO_SDK_PATH=${pkgs.pico-sdk}/lib/pico-sdk
+              '';
+            };
 
             quickshell =
               let

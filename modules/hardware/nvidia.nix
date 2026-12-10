@@ -8,10 +8,9 @@
         videoDrivers = [ "nvidia" ];
       };
 
-      environment.variables = {
+      environment.sessionVariables = {
         "__GL_SHADER_DISK_CACHE_SKIP_CLEANUP" = 1;
-        "__GL_SHADER_DISK_CACHE_SIZE" = 100000000000;
-        "GL_SHADER_DISK_CACHE" = 1;
+        "__GL_SHADER_DISK_CACHE_SIZE" = 10737418240;
       };
 
       hardware = {
@@ -21,9 +20,6 @@
           package = config.boot.kernelPackages.nvidiaPackages.latest;
           modesetting.enable = true;
           open = true;
-          powerManagement.enable = true;
-          powerManagement.finegrained = true;
-          dynamicBoost.enable = true;
         };
       };
     };

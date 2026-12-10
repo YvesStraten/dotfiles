@@ -1,6 +1,7 @@
 {
   self,
   lib,
+  inputs,
   ...
 }:
 {
@@ -11,11 +12,22 @@
     in
     {
       imports = [
+        self.nixosModules.hyprmoncfg
+        self.nixosModules.kvantum
+        self.nixosModules.vicinae
       ];
 
-      environment.systemPackages = with pkgs; [
-        nwg-displays
-      ];
+      environment.systemPackages =
+        with pkgs;
+        [
+          kdePackages.dolphin
+          grim
+          slurp
+          satty
+        ]
+        ++ [
+          inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+        ];
 
       xdg.portal.xdgOpenUsePortal = true;
       programs = {
@@ -30,25 +42,14 @@
       services = {
         udisks2.enable = true;
         gnome.gnome-keyring.enable = true;
-        greetd = {
+
+        displayManager.gdm = {
           enable = true;
-          settings =
-            let
-              default = {
-                command = "${lib.getExe pkgs.uwsm} start -eD Hyprland hyprland.desktop";
-                user = "yvess";
-              };
-            in
-            {
-              initial_session = default;
-              default_session = default;
-            };
         };
       };
 
-      security.pam = {
-        # services.hyprlock = { };
-        services.greetd.enableGnomeKeyring = true;
+      security.pam.services = {
+        login.enableGnomeKeyring = true;
       };
     };
 }

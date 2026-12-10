@@ -1,5 +1,6 @@
 {
   self,
+  lib,
 
   config,
   ...
@@ -12,13 +13,15 @@
         ../../../overlays/default.nix
         self.nixosModules.vivobookHardware
         self.nixosModules.design
-        self.nixosModules.kde
+        self.nixosModules.hyprland
         self.nixosModules.fonts
         self.nixosModules.hardware_laptop
         self.nixosModules.virtualisation
         self.nixosModules.zfs
         self.nixosModules.tailscale
         self.nixosModules.hardware_nvidia
+
+        self.nixosModules.zed
       ];
 
       services = {
@@ -61,7 +64,10 @@
       };
 
       boot = {
-        kernel.sysctl."vm.swappiness" = 10;
+        zswap = {
+          enable = true;
+          maxPoolPercent = 25;
+        };
         plymouth = {
           enable = true;
           theme = "bgrt";
@@ -73,11 +79,6 @@
           ];
         };
 
-        kernelParams = [
-          "zfs.zfs_arc_max=12884901888"
-          "preempt=full"
-        ];
-
         supportedFilesystems = [
           "ntfs"
           "btrfs"
@@ -86,23 +87,32 @@
         loader = {
           timeout = 4;
           grub = {
-            theme = pkgs.yvess.sekiro;
             useOSProber = true;
           };
         };
       };
 
-      hardware = {
-        logitech.wireless = {
-          enable = true;
-          enableGraphical = true;
+      specialisation.on-the-go.configuration = {
+        system.nixos.tags = [ "on-the-go" ];
+        hardware.nvidia = {
+          powerManagement.enable = true;
+          powerManagement.finegrained = true;
+          dynamicBoost.enable = true;
+
+          prime = {
+            offload = {
+              enable = lib.mkForce true;
+              enableOffloadCmd = lib.mkForce true;
+            };
+            sync.enable = lib.mkForce false;
+          };
         };
+      };
+
+      hardware = {
         xpadneo.enable = true;
         nvidia.prime = {
-          offload = {
-            enable = true;
-            enableOffloadCmd = true;
-          };
+          sync.enable = true;
 
           intelBusId = "PCI:0:2:0";
           nvidiaBusId = "PCI:1:0:0";
@@ -159,6 +169,7 @@
       };
 
       programs = {
+        solaar.enable = true;
         localsend.enable = true;
         nix-ld.enable = true;
         fuse.userAllowOther = true;
@@ -173,6 +184,7 @@
       };
 
       environment.systemPackages = [
+        pkgs.wireguard-tools
         pkgs.mangohud
         pkgs.lutris
         pkgs.heroic
@@ -181,12 +193,6 @@
         pkgs.mangojuice
         pkgs.r2modman
         pkgs.prismlauncher
-        pkgs.kdePackages.kio # needed since 25.11
-        pkgs.cifs-utils
-        pkgs.kdePackages.kio-fuse # to mount remote filesystems via FUSE
-        pkgs.kdePackages.kio-extras # extra protocols support (sftp, fish and more)
-        pkgs.kdePackages.dolphin
-        pkgs.kdePackages.kdegraphics-thumbnailers
       ];
 
       # This value determines the NixOS release from which the default

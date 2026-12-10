@@ -1,6 +1,0 @@
-# key: code
-# name: Code block
-# --
-\begin{minted}${1:[${2:linenos}]}{${3:language}}
-$0
-\end{minted}

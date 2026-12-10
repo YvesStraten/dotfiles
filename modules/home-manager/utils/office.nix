@@ -38,8 +38,6 @@
                 en
                 id
                 de
-                en-computers
-                en-science
               ]
             ))
           ];
